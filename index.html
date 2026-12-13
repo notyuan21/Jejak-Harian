@@ -1,0 +1,638 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Kurikulum Semester 2 Hukum UT</title>
+<meta name="claude:search" content="Kurikulum belajar semester 2 S1 Hukum Universitas Terbuka: fondasi ke atas untuk Hukum Tata Negara, Hukum Administrasi Negara, Hukum Perdata, Hukum Pidana dan Kewirausahaan di Era Digital. Berisi peta jalan 13 pekan, checklist progres yang tersimpan di browser, pertanyaan Socratic, analogi, dan sumber belajar akademik dan pemerintah. Mirip study planner atau roadmap belajar.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=JetBrains+Mono:wght@500&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Layout: satu kolom bacaan, nav progres menempel di atas, tiap mata kuliah satu bagian penuh dengan modul bercentang. */
+:root {
+  --bg: #f2f5f7;
+  --surface: #ffffff;
+  --fg: #13202a;
+  --muted: #55656f;
+  --line: #d5dee4;
+  --accent: #0a6b66;
+  --accent-soft: #d9efec;
+  --warn: #9a5200;
+  --warn-soft: #fbead2;
+  --done: #2f7d4f;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1418; --surface: #151f25; --fg: #e3ecf0; --muted: #98a9b2; --line: #26353d;
+    --accent: #4fc3b5; --accent-soft: #14312f; --warn: #f0b363; --warn-soft: #3a2a12; --done: #6fcf95;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1418; --surface: #151f25; --fg: #e3ecf0; --muted: #98a9b2; --line: #26353d;
+  --accent: #4fc3b5; --accent-soft: #14312f; --warn: #f0b363; --warn-soft: #3a2a12; --done: #6fcf95;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.55; padding-block: 0 4rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+.wrap { max-width: 920px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 700; }
+h3 { font-size: 1.1rem; font-weight: 700; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--font-mono); font-size: 0.82rem; letter-spacing: 0.02em; }
+.label { font-size: 0.78rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+header.top { padding-block: 2.2rem 1.4rem; display: grid; gap: 1rem; }
+header.top p { margin: 0; max-width: 62ch; color: var(--muted); }
+.overall { display: grid; gap: 0.5rem; max-width: 520px; }
+.bar { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s; }
+.overall-row { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+nav.chips { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-block: 1px solid var(--line); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 0.55rem max(16px, env(safe-area-inset-left, 0px)); overflow-x: auto; }
+nav.chips .in { display: flex; gap: 0.5rem; max-width: 920px; margin: 0 auto; width: max-content; min-width: 100%; }
+nav.chips a { text-decoration: none; color: var(--fg); border: 1px solid var(--line); border-radius: 99px; padding: 0.3rem 0.8rem; font-size: 0.9rem; white-space: nowrap; display: inline-flex; gap: 0.5rem; align-items: center; }
+nav.chips a b { font-family: var(--font-mono); font-weight: 500; font-size: 0.78rem; color: var(--accent); }
+
+section { padding-block: 2.6rem 0.4rem; scroll-margin-top: 4rem; }
+section > .lead { color: var(--muted); max-width: 64ch; margin: 0.6rem 0 1.4rem; }
+
+.loop { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.8rem; margin: 0; padding: 0; list-style: none; counter-reset: l; }
+.loop li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem 1rem; counter-increment: l; }
+.loop li::before { content: "Langkah " counter(l); display: block; font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); margin-bottom: 0.3rem; }
+.loop strong { font-family: var(--font-display); display: block; }
+.loop span { color: var(--muted); font-size: 0.95rem; }
+
+.tl-scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; }
+.tl { display: grid; grid-template-columns: 7.5rem repeat(13, minmax(36px, 1fr)); gap: 6px 4px; min-width: 700px; align-items: center; }
+.tl .wk { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); text-align: center; }
+.tl .nm { font-size: 0.85rem; font-weight: 600; }
+.tl .seg { height: 28px; border-radius: 6px; background: var(--accent); color: #fff; font-size: 0.75rem; display: flex; align-items: center; padding-inline: 0.5rem; white-space: nowrap; overflow: hidden; }
+:root[data-theme="dark"] .tl .seg { color: #06201d; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tl .seg { color: #06201d; } }
+.tl .seg.soft { background: var(--accent-soft); color: var(--accent); border: 1px dashed var(--accent); }
+.tl .seg.warn { background: var(--warn-soft); color: var(--warn); }
+.note { margin: 0.8rem 0 0; font-size: 0.92rem; color: var(--muted); }
+
+.course { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: clamp(1rem, 3vw, 1.6rem); display: grid; gap: 1.4rem; }
+.course-head { display: grid; gap: 0.6rem; }
+.meta { display: flex; flex-wrap: wrap; gap: 0.4rem 0.6rem; align-items: center; }
+.pill { font-family: var(--font-mono); font-size: 0.74rem; border: 1px solid var(--line); border-radius: 99px; padding: 0.15rem 0.6rem; color: var(--muted); }
+.pill.hi { color: var(--accent); border-color: var(--accent); }
+.course-head p { margin: 0; max-width: 64ch; }
+.cprog { display: flex; gap: 0.8rem; align-items: center; }
+.cprog .bar { flex: 1; height: 8px; }
+.analogy, .caution { border-radius: 10px; padding: 0.8rem 1rem; font-size: 0.97rem; }
+.analogy { background: var(--accent-soft); }
+.caution { background: var(--warn-soft); color: var(--fg); border: 1px solid var(--warn); }
+.caution b, .analogy b { font-family: var(--font-display); }
+
+.mod { border-top: 1px solid var(--line); padding-top: 1rem; display: grid; gap: 0.6rem; }
+.mod h3 small { font-family: var(--font-mono); font-weight: 500; color: var(--accent); font-size: 0.75rem; margin-right: 0.5rem; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; }
+.checks label { display: grid; grid-template-columns: 1.4rem 1fr; gap: 0.6rem; align-items: start; padding: 0.4rem 0.3rem; border-radius: 8px; cursor: pointer; }
+.checks label:hover { background: var(--bg); }
+.checks input { width: 1.15rem; height: 1.15rem; margin: 0.22rem 0 0; accent-color: var(--accent); }
+.checks input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--done); }
+.mod .kasus { font-size: 0.95rem; color: var(--muted); margin: 0; }
+.mod .kasus b { color: var(--fg); }
+
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.two > div { min-width: 0; }
+.two h3 { margin-bottom: 0.5rem; }
+.two ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+.two li { overflow-wrap: anywhere; }
+.src-type { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); margin-left: 0.3rem; }
+
+.rhythm { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.8rem; }
+.rhythm > div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; }
+.rhythm h3 { margin-bottom: 0.3rem; }
+.rhythm p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+.links { display: grid; gap: 0.6rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.2rem; margin: 0; list-style: none; }
+.links b { font-family: var(--font-display); }
+.tools { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.4rem; align-items: center; }
+button { font: inherit; font-size: 0.92rem; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 0.4rem 0.9rem; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+footer { margin-top: 3rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="label">S1 Hukum Universitas Terbuka · Semester 2 · 17 SKS</span>
+    <h1>Kurikulum Semester 2: dari fondasi ke atas</h1>
+    <p>Lima mata kuliah diurutkan menurut ketergantungannya: konstitusi lebih dulu, lalu cara pemerintah bertindak, lalu hubungan antarwarga, lalu hukum pidana. Mulai sekarang, sebelum perkuliahan dibuka.</p>
+    <div class="overall">
+      <div class="overall-row"><span class="mono" id="ovTxt">0 / 0 topik</span><span class="mono" id="ovPct">0%</span></div>
+      <div class="bar" role="progressbar" aria-label="Progres keseluruhan" id="ovBar"><i id="ovFill"></i></div>
+    </div>
+  </header>
+
+  <nav class="chips" aria-label="Lompat ke bagian"><div class="in" id="chips"></div></nav>
+
+  <section id="cara">
+    <h2>Cara belajar tiap topik</h2>
+    <p class="lead">Satu pola yang sama untuk semua mata kuliah. Satu topik selesai kalau keempat langkah ini lewat, bukan kalau halamannya habis dibaca.</p>
+    <ol class="loop">
+      <li><strong>Peta</strong><span>Lihat daftar isi bab dan tebak urutan logikanya sebelum membaca.</span></li>
+      <li><strong>Baca bertarget</strong><span>Modul UT dan teks undang-undang. Dua pomodoro 30/5 per topik, catat istilah baru.</span></li>
+      <li><strong>Uji lisan</strong><span>Jawab pertanyaan Socratic tanpa melihat catatan. Yang tersangkut ditandai.</span></li>
+      <li><strong>Terapkan</strong><span>Cocokkan dengan satu kasus nyata: putusan, pasal, atau situasi kerja.</span></li>
+    </ol>
+  </section>
+
+  <section id="peta">
+    <h2>Peta jalan 13 pekan</h2>
+    <p class="lead">Pekan dihitung dari hari kamu mulai, bukan dari tanggal resmi UT. Pekan 0 adalah curi start.</p>
+    <div class="tl-scroll"><div class="tl" id="tl"></div></div>
+    <p class="note">Urutan ini sengaja dibuat berlapis. HTN memberi kerangka negara, HAN memakainya untuk membahas tindakan pemerintah, Perdata mengatur hubungan antarwarga, Pidana mengatur batas kuasa negara terhadap warga. Kalau ada jadwal tuton yang menuntut urutan lain, ikuti tuton lebih dulu dan geser sisanya.</p>
+  </section>
+
+  <div id="courses"></div>
+
+  <section id="benang">
+    <h2>Benang merah antar mata kuliah</h2>
+    <p class="lead">Kalau dua topik dari mata kuliah berbeda terasa nyambung, itu biasanya sinyal pemahaman yang kuat.</p>
+    <ul class="links">
+      <li><b>HTN → HAN.</b> Wewenang pejabat bersumber dari UU, dan UU harus sejalan dengan UUD 1945. Sengketa tindakan pejabat berakhir di pengadilan (PTUN), yang kekuasaannya diatur konstitusi.</li>
+      <li><b>HTN → Pidana.</b> Asas legalitas adalah jaminan konstitusional. Pasal yang dibatalkan MK langsung mengubah apa yang boleh dipidana.</li>
+      <li><b>HAN → Perdata.</b> Keputusan pejabat (misalnya izin atau sertifikat) sering menjadi dasar perjanjian dan hak kebendaan. Membatalkan keputusan itu bisa menggoyang hubungan perdatanya.</li>
+      <li><b>Perdata ↔ Pidana.</b> Satu peristiwa bisa dua-duanya: penipuan adalah pidana, dan wanprestasi adalah perdata. Latihan membedakan kapan sebuah sengketa janji berubah menjadi tindak pidana.</li>
+      <li><b>Semua ↔ Kewirausahaan.</b> Setiap usaha digital berdiri di atas izin (HAN), kontrak (Perdata), dan batas pidana (misalnya penipuan dan pelanggaran data).</li>
+    </ul>
+  </section>
+
+  <section id="ritme">
+    <h2>Ritme mingguan</h2>
+    <p class="lead">Sesuaikan dengan Pomodoro 30/5 yang sudah kamu pakai. Target nilai 90 menuntut pengulangan, jadi jadwal memuat ulasan.</p>
+    <div class="rhythm">
+      <div><h3>Hari 1 sampai 4</h3><p>Satu topik per hari: baca bertarget (2 pomodoro), lalu uji lisan (1 pomodoro). Kewirausahaan 1 pomodoro di hari genap.</p></div>
+      <div><h3>Hari 5</h3><p>Ulas semua topik pekan ini tanpa melihat catatan. Topik yang tersangkut dikembalikan ke daftar pekan depan.</p></div>
+      <div><h3>Hari 6</h3><p>Kasus nyata: satu putusan, satu aturan, atau satu situasi kerja. Tulis satu paragraf penerapan.</p></div>
+      <div><h3>Hari 7</h3><p>Libur terjadwal. Otak memadatkan ingatan saat istirahat, jadi ini bagian dari rencana.</p></div>
+    </div>
+    <p class="note">Pekan 11 dan 12: kerjakan soal latihan per mata kuliah. Pakai urutan kode waktu ujian di bagian Peta jalan supaya latihan mengikuti jadwal ujian sebenarnya.</p>
+  </section>
+
+  <section id="sumber">
+    <h2>Pegangan sumber</h2>
+    <p class="lead">Hanya sumber akademik dan pemerintah. Modul resmi UT tetap rujukan utama ujian, sumber lain memperdalam.</p>
+    <ul class="links" id="srcAll"></ul>
+    <div class="tools">
+      <button type="button" id="resetBtn">Hapus semua centang</button>
+      <span class="note" id="resetNote">Centang tersimpan di browser ini saja.</span>
+    </div>
+  </section>
+
+  <footer>Rujukan KUHP dan KUHAP baru: UU 1/2023 dan UU 20/2025, berlaku 2 Januari 2026. Cek terus edisi modul UT dan peraturan terbaru sebelum ujian.</footer>
+</div>
+
+<script>
+var COURSES = [
+{
+  id: "htn", code: "FSIH4106", name: "Hukum Tata Negara", sks: 3, slot: "13", weeks: "Pekan 1-2", tag: "Kerangka negara",
+  desc: "Mata kuliah fondasi. Hampir semua pertanyaan hukum publik berujung pada siapa berwenang, atas dasar apa, dan siapa yang mengawasi.",
+  analogy: "Konstitusi itu aturan main sebuah pertandingan. Lembaga negara adalah pemain, wasit, dan pelatih. Pemisahan kekuasaan memastikan pelatih tidak merangkap wasit.",
+  caution: "",
+  modules: [
+    { t: "Konsep dasar: negara dan konstitusi", topics: [
+      "Unsur negara, teori kedaulatan, dan bentuk negara kesatuan",
+      "Pengertian konstitusi, konstitusionalisme, dan fungsi konstitusi",
+      "Sumber hukum tata negara: tertulis, konvensi ketatanegaraan",
+      "Pembagian kekuasaan vs pemisahan kekuasaan, dan prinsip check and balances"
+    ], kasus: "Pilih satu konvensi ketatanegaraan yang kamu kenal (misalnya pidato kenegaraan tahunan) dan jelaskan mengapa ia bukan pasal UUD tetapi tetap dipatuhi." },
+    { t: "UUD 1945 dan perubahannya", topics: [
+      "Latar belakang empat kali perubahan UUD 1945 (1999-2002)",
+      "Sistem pemerintahan presidensial dan ciri-cirinya setelah perubahan",
+      "Pancasila dalam hubungannya dengan batang tubuh UUD",
+      "Hak asasi manusia dalam UUD 1945 (Bab XA)"
+    ], kasus: "Bandingkan kewenangan MPR sebelum dan sesudah perubahan. Apa yang hilang, apa yang tersisa?" },
+    { t: "Lembaga negara", topics: [
+      "MPR, DPR, DPD: fungsi, tugas, wewenang",
+      "Presiden dan wakil presiden: kekuasaan pemerintahan",
+      "Kekuasaan kehakiman: Mahkamah Agung, Mahkamah Konstitusi, Komisi Yudisial",
+      "Lembaga negara penunjang: BPK dan lainnya"
+    ], kasus: "Buat tabel satu halaman: lembaga, sumber wewenang (pasal), contoh wewenang, siapa yang mengawasinya." },
+    { t: "Pemilu dan pemerintahan daerah", topics: [
+      "Asas dan sistem pemilu, penyelenggara pemilu",
+      "Pemerintahan daerah dan otonomi (Pasal 18 UUD 1945)",
+      "Hubungan pusat dan daerah, serta pengawasan peraturan daerah"
+    ], kasus: "Cari satu perda yang dibatalkan atau direvisi dan telusuri siapa yang berwenang membatalkan serta alasannya." },
+    { t: "Hierarki norma dan pengujian peraturan", topics: [
+      "Teori jenjang norma (Kelsen dan Nawiasky)",
+      "Jenis dan hierarki peraturan: UU 12/2011 dan perubahannya",
+      "Pengujian UU terhadap UUD oleh MK; pengujian peraturan di bawah UU oleh MA",
+      "Kewenangan MK lainnya: sengketa lembaga negara, hasil pemilu, pembubaran partai, pemakzulan"
+    ], kasus: "Baca ringkasan satu putusan MK yang mengabulkan permohonan. Tulis pasal yang diuji, dasar pengujian, dan akibat hukumnya." }
+  ],
+  socratic: [
+    "Kalau UU bertentangan dengan UUD 1945, kenapa UU itu tidak otomatis batal? Siapa yang memutuskan, dan mengapa harus lembaga itu?",
+    "Mengapa kekuasaan perlu dipisah? Apa yang terjadi kalau legislatif, eksekutif, dan yudikatif dipegang satu lembaga?",
+    "Apa bedanya sistem presidensial murni dengan yang kita punya? Di titik mana kita menyimpang dan mengapa?",
+    "Apakah otonomi daerah berarti daerah boleh membuat aturan apa saja? Siapa pembatasnya?"
+  ],
+  sources: [
+    ["Teks UUD 1945 dan UU 12/2011 (JDIH BPK)", "https://peraturan.bpk.go.id", "pemerintah"],
+    ["Putusan dan peraturan MK", "https://www.mkri.id", "pemerintah"],
+    ["JDIH Nasional, kumpulan peraturan pusat dan daerah", "https://jdihn.go.id", "pemerintah"],
+    ["Modul UT Hukum Tata Negara", "https://pustaka.ut.ac.id", "akademik"],
+    ["Jurnal hukum tata negara, cari lewat GARUDA", "https://garuda.kemdikbud.go.id", "akademik"],
+    ["Buku: Jimly Asshiddiqie, Pengantar Ilmu Hukum Tata Negara", "https://pustaka.ut.ac.id", "akademik"]
+  ]
+},
+{
+  id: "han", code: "FSIH4107", name: "Hukum Administrasi Negara", sks: 3, slot: "22", weeks: "Pekan 3-4", tag: "Cara pemerintah bertindak",
+  desc: "Lanjutan HTN: dari struktur negara ke tindakan sehari-hari pejabat. Dekat sekali dengan pekerjaanmu di kepegawaian.",
+  analogy: "Wewenang itu kunci. Atribusi: kunci asli yang diberikan undang-undang. Delegasi: kunci disalin dan berpindah tanggung jawabnya. Mandat: kunci dipinjam, pemilik asli tetap bertanggung jawab.",
+  caution: "",
+  modules: [
+    { t: "Konsep dasar dan wewenang", topics: [
+      "Pengertian HAN, pemerintah vs pemerintahan, dan asas legalitas",
+      "Sumber wewenang: atribusi, delegasi, mandat, dan perbedaan tanggung jawabnya",
+      "Penyalahgunaan wewenang, melampaui wewenang, bertindak sewenang-wenang"
+    ], kasus: "Pikirkan SK yang kamu urus di kantor. Siapa pejabat penandatangannya dan dari mana wewenangnya: atribusi, delegasi, atau mandat?" },
+    { t: "Bentuk tindakan pemerintahan", topics: [
+      "Keputusan tata usaha negara (KTUN): unsur, sifat konkret, individual, final",
+      "Peraturan kebijakan dan freies Ermessen (diskresi)",
+      "Tindakan faktual dan tindakan hukum pemerintahan",
+      "Izin, dispensasi, konsesi: bentuk keputusan yang paling sering muncul"
+    ], kasus: "Surat edaran: KTUN atau bukan? Uji dengan unsur-unsur KTUN satu per satu." },
+    { t: "UU Administrasi Pemerintahan dan AUPB", topics: [
+      "UU 30/2014 tentang Administrasi Pemerintahan: ruang lingkup dan asas",
+      "Asas-asas umum pemerintahan yang baik (AUPB)",
+      "Diskresi: syarat dan batas",
+      "Keputusan fiktif-positif dan akibat hukumnya"
+    ], kasus: "Ambil satu keputusan pejabat yang menurutmu melanggar AUPB. Asas mana yang dilanggar dan bagaimana alasannya?" },
+    { t: "Upaya administratif dan PTUN", topics: [
+      "Keberatan dan banding administratif sebagai jalur sebelum pengadilan",
+      "Peradilan Tata Usaha Negara: objek, subjek, kewenangan (UU 5/1986 dan perubahannya)",
+      "Tenggang waktu gugatan dan alur pemeriksaan (cek ketentuan Pasal 55)",
+      "Putusan PTUN dan pelaksanaannya"
+    ], kasus: "Susun alur lengkap: pegawai dijatuhi hukuman disiplin, lalu keberatan, banding administratif, lalu gugatan." },
+    { t: "Kepegawaian sebagai laboratorium HAN", topics: [
+      "UU ASN 20/2023: hak, kewajiban, dan jenis jabatan",
+      "Disiplin PNS: PP 94/2021, jenis hukuman dan prosedur pemeriksaan",
+      "SK pengangkatan, mutasi, dan pemberhentian sebagai KTUN"
+    ], kasus: "Pilih satu jenis SK di unit kepegawaianmu dan analisis sebagai KTUN: unsur, wewenang, upaya hukum bagi yang keberatan." }
+  ],
+  socratic: [
+    "Mengapa pejabat tidak boleh bertindak tanpa dasar wewenang, padahal warga biasa bebas melakukan apa saja yang tidak dilarang?",
+    "Kalau pejabat menandatangani SK atas dasar mandat, siapa yang digugat bila SK itu cacat?",
+    "Kapan diskresi sah dan kapan menjadi penyalahgunaan wewenang?",
+    "Surat peringatan dari atasan: apakah sudah bisa digugat ke PTUN? Apa yang menentukan?"
+  ],
+  sources: [
+    ["UU 30/2014, UU PTUN, UU ASN, PP 94/2021 (JDIH BPK)", "https://peraturan.bpk.go.id", "pemerintah"],
+    ["Putusan PTUN di Direktori Putusan MA", "https://putusan3.mahkamahagung.go.id", "pemerintah"],
+    ["JDIH Nasional", "https://jdihn.go.id", "pemerintah"],
+    ["Modul UT Hukum Administrasi Negara", "https://pustaka.ut.ac.id", "akademik"],
+    ["Jurnal HAN dan kebijakan publik (GARUDA)", "https://garuda.kemdikbud.go.id", "akademik"],
+    ["Pencarian peneliti dan publikasi (SINTA)", "https://sinta.kemdiktisaintek.go.id", "akademik"]
+  ]
+},
+{
+  id: "perdata", code: "FSIH4104", name: "Hukum Perdata", sks: 4, slot: "15", weeks: "Pekan 5-7", tag: "Hubungan antarwarga",
+  desc: "Mata kuliah paling luas (4 SKS). Kuncinya satu: pahami perikatan dengan benar, karena benda, keluarga, dan waris saling bersambung ke sana.",
+  analogy: "Perikatan itu tali hukum antara dua pihak. Tali bisa terbentuk karena perjanjian (disepakati) atau karena undang-undang (muncul sendiri, misalnya akibat perbuatan melawan hukum).",
+  caution: "Hukum waris dan keluarga di Indonesia plural (perdata Barat, Islam, adat). Pastikan kamu tahu bagian mana yang dibahas modul, supaya tidak tertukar saat ujian.",
+  modules: [
+    { t: "Pengantar dan subjek hukum", topics: [
+      "Sistem hukum perdata dan struktur KUHPerdata (empat buku)",
+      "Orang sebagai subjek hukum: kecakapan, kewenangan, domisili",
+      "Badan hukum: jenis dan syarat, termasuk Perseroan Terbatas (UU 40/2007)",
+      "Pengampuan dan perwalian"
+    ], kasus: "Seorang usia 17 tahun menandatangani kontrak jual beli motor. Apakah sah? Telusuri lewat kecakapan." },
+    { t: "Hukum benda", topics: [
+      "Pengertian benda, pembagian benda (bergerak, tidak bergerak)",
+      "Hak kebendaan vs hak perorangan, dan hak milik",
+      "Jaminan kebendaan: gadai, hak tanggungan (UU 4/1996), fidusia (UU 42/1999)",
+      "Pertanahan: UUPA 5/1960 secara garis besar"
+    ], kasus: "Bank mengambil sertifikat sebagai jaminan kredit. Jelaskan peran hak tanggungan dan apa akibatnya kalau debitur gagal bayar." },
+    { t: "Perikatan: jantung perdata", topics: [
+      "Sumber perikatan: perjanjian dan undang-undang",
+      "Syarat sah perjanjian (Pasal 1320) dan asas kebebasan berkontrak (Pasal 1338)",
+      "Wanprestasi: bentuk, akibat, dan somasi; keadaan memaksa",
+      "Perbuatan melawan hukum (Pasal 1365): unsur dan ganti rugi",
+      "Hapusnya perikatan: pembayaran, pembaharuan, kompensasi, daluwarsa"
+    ], kasus: "Pesan barang online yang tidak dikirim. Bedakan: wanprestasi atau perbuatan melawan hukum, dan unsur mana yang kamu buktikan?" },
+    { t: "Hukum keluarga", topics: [
+      "UU 1/1974 tentang Perkawinan: syarat, larangan, pencatatan",
+      "Harta bersama dan perjanjian perkawinan (termasuk Putusan MK 69/PUU-XIII/2015)",
+      "Putusnya perkawinan dan akibatnya terhadap anak dan harta",
+      "Kekuasaan orang tua dan pengangkatan anak (garis besar)"
+    ], kasus: "Pasangan membeli rumah setelah menikah tanpa perjanjian. Siapa pemilik rumah dan bagaimana kalau bercerai?" },
+    { t: "Waris dan pembuktian", topics: [
+      "Pewarisan menurut KUHPerdata: ahli waris, golongan, bagian",
+      "Perbandingan singkat dengan waris Islam dan adat",
+      "Alat bukti perdata (Pasal 1866) dan beban pembuktian",
+      "Daluwarsa dan gambaran umum hukum acara perdata"
+    ], kasus: "Seseorang meninggal tanpa wasiat. Telusuri golongan ahli waris dan simulasi pembagiannya dalam satu contoh keluarga." }
+  ],
+  socratic: [
+    "Kalau kebebasan berkontrak dijamin, kenapa pengadilan bisa membatalkan perjanjian? Di titik mana kebebasan itu berhenti?",
+    "Apa beda ganti rugi karena wanprestasi dengan karena perbuatan melawan hukum? Mengapa pembedaan itu penting?",
+    "Mengapa hak kebendaan lebih kuat daripada hak perorangan? Apa akibatnya bagi pihak ketiga?",
+    "Jika hukum waris ada tiga sistem, bagaimana pengadilan memutuskan sistem mana yang dipakai?"
+  ],
+  sources: [
+    ["Peraturan: KUHPerdata, UU Perkawinan, UU PT (JDIH BPK)", "https://peraturan.bpk.go.id", "pemerintah"],
+    ["Putusan perdata di Direktori Putusan MA", "https://putusan3.mahkamahagung.go.id", "pemerintah"],
+    ["Putusan MK terkait perkawinan dan keluarga", "https://www.mkri.id", "pemerintah"],
+    ["Modul UT Hukum Perdata", "https://pustaka.ut.ac.id", "akademik"],
+    ["Jurnal hukum perdata dan bisnis (GARUDA)", "https://garuda.kemdikbud.go.id", "akademik"],
+    ["Buku: Subekti, Pokok-Pokok Hukum Perdata", "https://pustaka.ut.ac.id", "akademik"]
+  ]
+},
+{
+  id: "pidana", code: "FSIH4105", name: "Hukum Pidana", sks: 4, slot: "12", weeks: "Pekan 8-10", tag: "Batas kuasa negara",
+  desc: "Dipelajari terakhir karena menyentuh konstitusi (asas legalitas), perdata (pertanggungjawaban), dan administrasi (aparat penegak hukum). Ada masa transisi KUHP baru yang perlu dipahami.",
+  analogy: "Unsur delik itu resep. Kurang satu bahan, hasilnya bukan masakan yang sama. Kamu tidak bisa memidana seseorang kalau satu unsur pasalnya tidak terbukti.",
+  caution: "KUHP Nasional (UU 1/2023) dan KUHAP baru (UU 20/2025) berlaku sejak 2 Januari 2026, bersama UU 1/2026 tentang penyesuaian ketentuan pidana. Cek di modul dan tuton apakah materi sudah memakai KUHP baru. Pelajari yang baru untuk pemahaman, dan ikuti rujukan modul untuk menjawab ujian.",
+  modules: [
+    { t: "Pengantar dan asas", topics: [
+      "Pengertian hukum pidana, tujuan dan pedoman pemidanaan",
+      "Asas legalitas dan larangan berlaku surut",
+      "Berlakunya hukum pidana menurut waktu dan tempat",
+      "Transisi KUHP lama ke KUHP Nasional: perkara sebelum dan sesudah 2 Januari 2026"
+    ], kasus: "Perbuatan terjadi 20 Desember 2025, disidangkan Maret 2026. KUHP mana yang dipakai dan mengapa? Telusuri asas lex temporis delicti." },
+    { t: "Tindak pidana dan pertanggungjawaban", topics: [
+      "Unsur objektif dan subjektif tindak pidana",
+      "Kesengajaan dan kealpaan",
+      "Alasan penghapus pidana: pembenar dan pemaaf",
+      "Pertanggungjawaban pidana, termasuk korporasi"
+    ], kasus: "Seorang membela diri hingga penyerangnya luka berat. Uraikan: pembelaan terpaksa sebagai alasan pembenar atau pemaaf, dan apa bedanya akibatnya." },
+    { t: "Bentuk-bentuk perluasan", topics: [
+      "Percobaan tindak pidana dan syaratnya",
+      "Penyertaan: pelaku, turut serta, penganjur, pembantu",
+      "Perbarengan (concursus)",
+      "Gugurnya kewenangan penuntutan dan pelaksanaan pidana"
+    ], kasus: "Tiga orang merencanakan pencurian, satu hanya mengawasi di luar. Kualifikasikan peran masing-masing." },
+    { t: "Pidana dan pemidanaan", topics: [
+      "Jenis pidana pokok dalam KUHP Nasional: penjara, tutupan, pengawasan, denda, kerja sosial",
+      "Pidana tambahan dan pidana mati sebagai pidana yang bersifat khusus",
+      "Pedoman pemidanaan dan peluang alternatif selain penjara",
+      "Perbandingan sistem pemidanaan KUHP lama dan baru"
+    ], kasus: "Pelaku pencurian ringan pertama kali. Diskusikan mengapa KUHP baru memberi ruang pidana kerja sosial atau pengawasan." },
+    { t: "Tindak pidana tertentu dan acara pidana", topics: [
+      "Garis besar kelompok tindak pidana dalam KUHP Nasional",
+      "Hukum yang hidup dalam masyarakat dan batasannya",
+      "Gambaran KUHAP baru: tahapan perkara, hak tersangka dan terdakwa, mekanisme keadilan restoratif",
+      "Hubungan KUHP dengan UU pidana di luar KUHP"
+    ], kasus: "Ikuti satu perkara dari penyelidikan sampai putusan. Catat tahapan, pejabat yang berwenang, dan hak tersangka di tiap tahap." }
+  ],
+  socratic: [
+    "Mengapa seseorang yang tidak berniat jahat kadang tetap dipidana? Kapan kealpaan cukup?",
+    "Kalau perbuatan dilarang baru setelah perbuatan dilakukan, mengapa tidak boleh dipidana? Apa yang dilindungi asas legalitas?",
+    "Apa tujuan pidana: membalas, mencegah, atau memperbaiki? Bagaimana KUHP baru menyeimbangkannya?",
+    "Apa bedanya alasan pembenar dengan alasan pemaaf, dan mengapa perbedaan itu penting bagi pelaku lain yang ikut serta?"
+  ],
+  sources: [
+    ["Siaran resmi Setneg: KUHP dan KUHAP baru berlaku", "https://www.setneg.go.id/baca/index/kuhp_dan_kuhap_baru_resmi_berlaku_penegakan_hukum_di_indonesia_masuki_era_baru", "pemerintah"],
+    ["Mahkamah Agung: transisi hukum pidana baru dan SEMA 1/2026", "https://marinews.mahkamahagung.go.id/artikel/transisi-hukum-pidana-baru-0Ng", "pemerintah"],
+    ["DPR (Puslit): Isu Sepekan Januari 2026 tentang KUHP dan KUHAP baru", "https://berkas.dpr.go.id/pusaka/files/isu_sepekan/Isu%20Sepekan---II-PUSLIT-Januari-2026-2046.pdf", "pemerintah"],
+    ["Teks UU 1/2023, UU 20/2025, UU 1/2026 (JDIH BPK)", "https://peraturan.bpk.go.id", "pemerintah"],
+    ["Putusan pidana di Direktori Putusan MA", "https://putusan3.mahkamahagung.go.id", "pemerintah"],
+    ["Modul UT Hukum Pidana", "https://pustaka.ut.ac.id", "akademik"],
+    ["Buku: Moeljatno, Asas-Asas Hukum Pidana", "https://pustaka.ut.ac.id", "akademik"]
+  ]
+},
+{
+  id: "wira", code: "MKDI4203", name: "Kewirausahaan di Era Digital", sks: 3, slot: "11", weeks: "Pekan 1-10, paralel", tag: "Ringan, konsisten",
+  desc: "Mata kuliah umum. Dikerjakan paralel dengan dosis kecil supaya tidak menumpuk di akhir, dan sekaligus menghubungkan hukum dengan praktik usaha.",
+  analogy: "Ide usaha itu hipotesis, bukan fakta. Pelanggan pertama adalah percobaan yang menguji hipotesis itu.",
+  caution: "",
+  modules: [
+    { t: "Pola pikir dan peluang", topics: [
+      "Kewirausahaan, inovasi, dan perilaku wirausaha",
+      "Mengenali masalah pelanggan dan peluang di ekonomi digital",
+      "Validasi ide: wawancara calon pelanggan dan uji produk minimum"
+    ], kasus: "Tulis satu masalah nyata di sekitarmu dan tiga orang yang mengalaminya." },
+    { t: "Model bisnis dan keuangan dasar", topics: [
+      "Business Model Canvas: sembilan blok",
+      "Proposisi nilai, segmen pelanggan, dan saluran",
+      "Perhitungan sederhana: biaya tetap, biaya variabel, titik impas"
+    ], kasus: "Isi satu Business Model Canvas untuk usaha kecil digital rekaan, lalu hitung titik impasnya." },
+    { t: "Pemasaran dan operasi digital", topics: [
+      "Pemasaran digital, e-commerce, dan platform marketplace",
+      "Keuangan digital dan pembayaran nontunai untuk UMKM",
+      "Etika usaha, perlindungan data pribadi, dan hak konsumen"
+    ], kasus: "Bandingkan dua usaha UMKM di marketplace: apa yang membedakan kepercayaan pelanggan?" },
+    { t: "Legalitas usaha", topics: [
+      "Perizinan berusaha lewat OSS dan Nomor Induk Berusaha (NIB)",
+      "UMKM: kriteria, fasilitas, dan kemitraan",
+      "Perlindungan konsumen (UU 8/1999) dan perlindungan data pribadi (UU 27/2022), garis besar"
+    ], kasus: "Telusuri langkah mengurus NIB di OSS untuk usaha perorangan, lalu catat izin turunannya." }
+  ],
+  socratic: [
+    "Apa bedanya ide bagus dengan peluang usaha? Bukti apa yang mengubah satu menjadi yang lain?",
+    "Kalau semua orang bisa membuka toko online, apa yang membuat satu usaha bertahan?",
+    "Data pelanggan itu aset atau beban hukum? Mengapa dua-duanya benar?"
+  ],
+  sources: [
+    ["Modul UT Kewirausahaan di Era Digital", "https://pustaka.ut.ac.id", "akademik"],
+    ["Sistem OSS, perizinan berusaha terintegrasi", "https://oss.go.id", "pemerintah"],
+    ["Kementerian UMKM: data, panduan, program", "https://kemenkopukm.go.id", "pemerintah"],
+    ["BPS: statistik usaha dan ekonomi digital", "https://www.bps.go.id", "pemerintah"],
+    ["Peraturan: UU 8/1999, UU 27/2022 (JDIH BPK)", "https://peraturan.bpk.go.id", "pemerintah"],
+    ["Jurnal kewirausahaan dan UMKM (GARUDA)", "https://garuda.kemdikbud.go.id", "akademik"]
+  ]
+}
+];
+
+var PHASES = [
+  { name: "Fondasi bersama", from: 0, to: 0, cls: "warn", text: "Hierarki, asas" },
+  { name: "HTN", from: 1, to: 2, text: "HTN" },
+  { name: "HAN", from: 3, to: 4, text: "HAN" },
+  { name: "Perdata", from: 5, to: 7, text: "Perdata" },
+  { name: "Pidana", from: 8, to: 10, text: "Pidana" },
+  { name: "Kewirausahaan", from: 1, to: 10, cls: "soft", text: "Kewirausahaan paralel, 1 sesi tiap hari genap" },
+  { name: "Latihan soal", from: 11, to: 12, cls: "warn", text: "Simulasi ujian" }
+];
+
+var STORE_KEY = "kurikulum-sem2-v1";
+var state = {};
+try { state = JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch (e) { state = {}; }
+function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+function el(tag, attrs, html) {
+  var n = document.createElement(tag);
+  if (attrs) for (var k in attrs) n.setAttribute(k, attrs[k]);
+  if (html != null) n.innerHTML = html;
+  return n;
+}
+
+var foundation = [
+  "Hierarki peraturan perundang-undangan: UUD 1945, TAP MPR, UU, PP, Perpres, Perda",
+  "Asas hukum dasar: lex superior, lex specialis, lex posterior",
+  "Subjek, objek, dan peristiwa hukum",
+  "Membaca pasal: ayat, huruf, penjelasan, dan norma",
+  "Mencari putusan dan peraturan di JDIH dan Direktori Putusan MA"
+];
+
+function buildFoundation() {
+  var host = document.getElementById("courses");
+  var sec = el("section", { id: "fondasi" });
+  sec.innerHTML = '<h2>Pekan 0: curi start</h2><p class="lead">Lima keterampilan yang dipakai di semua mata kuliah. Lakukan sekarang, selagi semester belum dibuka. Hasilnya: kamu bisa membaca pasal dan menemukan sumber tanpa dipandu.</p>';
+  var box = el("div", { class: "course" });
+  var ul = el("ul", { class: "checks" });
+  foundation.forEach(function (txt, i) { ul.appendChild(checkItem("fondasi", 0, i, txt)); });
+  box.appendChild(ul);
+  var fx = el("div", { class: "analogy" }, "<b>Latihan 15 menit:</b> buka peraturan.bpk.go.id, cari UU 30/2014, temukan pasal tentang diskresi, lalu sebut pasal itu masuk tingkat hierarki yang mana dan mengapa ia mengikat pejabat.");
+  box.appendChild(fx);
+  sec.appendChild(box);
+  host.appendChild(sec);
+}
+
+function checkItem(cid, mi, ti, txt) {
+  var id = cid + "-" + mi + "-" + ti;
+  var li = el("li");
+  var lab = el("label");
+  var inp = el("input", { type: "checkbox", id: id, "data-course": cid });
+  if (state[id]) inp.checked = true;
+  inp.addEventListener("change", function () {
+    if (inp.checked) state[id] = 1; else delete state[id];
+    save(); refresh();
+  });
+  lab.appendChild(inp);
+  lab.appendChild(el("span", null, txt));
+  li.appendChild(lab);
+  return li;
+}
+
+function buildCourses() {
+  var host = document.getElementById("courses");
+  COURSES.forEach(function (c) {
+    var sec = el("section", { id: c.id });
+    var h = '<h2>' + c.name + '</h2>';
+    sec.innerHTML = h;
+    var box = el("div", { class: "course" });
+    var head = el("div", { class: "course-head" });
+    head.innerHTML =
+      '<div class="meta"><span class="pill hi">' + c.code + '</span><span class="pill">' + c.sks + ' SKS</span><span class="pill">Kode waktu ujian ' + c.slot + '</span><span class="pill">' + c.weeks + '</span></div>' +
+      '<p>' + c.desc + '</p>' +
+      '<div class="cprog"><span class="mono" id="cp-' + c.id + '-txt">0/0</span><div class="bar"><i id="cp-' + c.id + '-fill"></i></div></div>';
+    box.appendChild(head);
+    box.appendChild(el("div", { class: "analogy" }, "<b>Analogi:</b> " + c.analogy));
+    if (c.caution) box.appendChild(el("div", { class: "caution" }, "<b>Perhatian:</b> " + c.caution));
+    c.modules.forEach(function (m, mi) {
+      var mod = el("div", { class: "mod" });
+      mod.appendChild(el("h3", null, "<small>MODUL " + (mi + 1) + "</small>" + m.t));
+      var ul = el("ul", { class: "checks" });
+      m.topics.forEach(function (t, ti) { ul.appendChild(checkItem(c.id, mi, ti, t)); });
+      mod.appendChild(ul);
+      mod.appendChild(el("p", { class: "kasus" }, "<b>Kasus nyata:</b> " + m.kasus));
+      box.appendChild(mod);
+    });
+    var two = el("div", { class: "two" });
+    var q = el("div");
+    q.appendChild(el("h3", null, "Pertanyaan Socratic"));
+    var qu = el("ul");
+    c.socratic.forEach(function (s) { qu.appendChild(el("li", null, s)); });
+    q.appendChild(qu);
+    var s = el("div");
+    s.appendChild(el("h3", null, "Sumber belajar"));
+    var su = el("ul");
+    c.sources.forEach(function (r) { su.appendChild(el("li", null, '<a href="' + r[1] + '" target="_blank" rel="noopener">' + r[0] + '</a><span class="src-type">' + r[2] + '</span>')); });
+    s.appendChild(su);
+    two.appendChild(q); two.appendChild(s);
+    box.appendChild(two);
+    sec.appendChild(box);
+    host.appendChild(sec);
+  });
+}
+
+function buildTimeline() {
+  var tl = document.getElementById("tl");
+  tl.appendChild(el("div"));
+  for (var w = 0; w <= 12; w++) tl.appendChild(el("div", { class: "wk" }, w === 0 ? "P0" : "P" + w));
+  PHASES.forEach(function (p) {
+    tl.appendChild(el("div", { class: "nm" }, p.name));
+    var seg = el("div", { class: "seg" + (p.cls ? " " + p.cls : "") }, p.text);
+    seg.style.gridColumn = (p.from + 2) + " / " + (p.to + 3);
+    tl.appendChild(seg);
+  });
+  var codes = el("div", { class: "nm" }, "Kode ujian");
+  tl.appendChild(codes);
+  var cwrap = el("div", { class: "mono" }, COURSES.map(function (c) { return c.id === "wira" ? "11 Wirausaha" : c.slot + " " + c.name.replace("Hukum ", "").replace(" Negara", ""); }).join("  ·  "));
+  cwrap.style.gridColumn = "2 / 15";
+  cwrap.style.fontSize = "0.78rem";
+  cwrap.style.color = "var(--muted)";
+  tl.appendChild(cwrap);
+}
+
+function buildChips() {
+  var host = document.getElementById("chips");
+  var list = [["fondasi", "Pekan 0", "fondasi"]].concat(COURSES.map(function (c) { return [c.id, c.name.replace("Hukum ", "").replace("Kewirausahaan di Era Digital", "Kewirausahaan"), c.id]; }));
+  list.forEach(function (r) {
+    host.appendChild(el("a", { href: "#" + r[0] }, r[1] + ' <b data-chip="' + r[2] + '">0%</b>'));
+  });
+}
+
+function buildSources() {
+  var host = document.getElementById("srcAll");
+  [
+    ["Modul resmi UT", "https://pustaka.ut.ac.id", "Rujukan utama ujian. Selalu mulai dari sini."],
+    ["JDIH BPK, teks peraturan resmi", "https://peraturan.bpk.go.id", "Baca pasalnya langsung, bukan ringkasannya."],
+    ["JDIH Nasional", "https://jdihn.go.id", "Peraturan pusat dan daerah dari berbagai instansi."],
+    ["Mahkamah Konstitusi", "https://www.mkri.id", "Putusan dan risalah untuk HTN."],
+    ["Direktori Putusan Mahkamah Agung", "https://putusan3.mahkamahagung.go.id", "Contoh nyata perkara perdata, pidana, dan tata usaha negara."],
+    ["GARUDA dan SINTA", "https://garuda.kemdikbud.go.id", "Jurnal ilmiah terindeks. Cari dengan kata kunci tiap bab."]
+  ].forEach(function (r) {
+    host.appendChild(el("li", null, '<b><a href="' + r[1] + '" target="_blank" rel="noopener">' + r[0] + '</a></b><br>' + r[2]));
+  });
+}
+
+function pct(done, total) { return total ? Math.round(done * 100 / total) : 0; }
+
+function refresh() {
+  var all = document.querySelectorAll('input[type="checkbox"][data-course]');
+  var tot = 0, dn = 0, by = {};
+  all.forEach(function (i) {
+    var c = i.getAttribute("data-course");
+    by[c] = by[c] || { t: 0, d: 0 };
+    by[c].t++; tot++;
+    if (i.checked) { by[c].d++; dn++; }
+  });
+  document.getElementById("ovTxt").textContent = dn + " / " + tot + " topik";
+  document.getElementById("ovPct").textContent = pct(dn, tot) + "%";
+  document.getElementById("ovFill").style.width = pct(dn, tot) + "%";
+  document.getElementById("ovBar").setAttribute("aria-valuenow", pct(dn, tot));
+  for (var c in by) {
+    var p = pct(by[c].d, by[c].t);
+    var chip = document.querySelector('[data-chip="' + c + '"]');
+    if (chip) chip.textContent = p + "%";
+    var tx = document.getElementById("cp-" + c + "-txt");
+    if (tx) tx.textContent = by[c].d + "/" + by[c].t;
+    var fl = document.getElementById("cp-" + c + "-fill");
+    if (fl) fl.style.width = p + "%";
+  }
+}
+
+document.getElementById("resetBtn").addEventListener("click", function () {
+  var b = this;
+  if (b.getAttribute("data-armed") !== "1") {
+    b.setAttribute("data-armed", "1");
+    b.textContent = "Tekan lagi untuk hapus semua";
+    document.getElementById("resetNote").textContent = "Semua centang akan hilang.";
+    setTimeout(function () { b.removeAttribute("data-armed"); b.textContent = "Hapus semua centang"; document.getElementById("resetNote").textContent = "Centang tersimpan di browser ini saja."; }, 4000);
+    return;
+  }
+  state = {}; save();
+  document.querySelectorAll('input[type="checkbox"][data-course]').forEach(function (i) { i.checked = false; });
+  b.removeAttribute("data-armed"); b.textContent = "Hapus semua centang";
+  document.getElementById("resetNote").textContent = "Semua centang dihapus.";
+  refresh();
+});
+
+buildChips();
+buildTimeline();
+buildFoundation();
+buildCourses();
+buildSources();
+refresh();
+</script>
+
+</body></html>

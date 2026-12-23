@@ -468,9 +468,12 @@ function atur(){
  card('Junk food',`<p class="mut">Kata kunci dipisah koma dipakai untuk menandai merah. Jeda = sekian hari sebelum boleh lagi.</p>`+JUNK.map(([id,n])=>`<h3>${n}</h3><label for="j-${id}">Jeda (hari)</label><input id="j-${id}" type="number" min="1" max="30" data-jeda="${id}" value="${esc(jeda(id))}">`+(id==='lain'?'':`<label for="k-${id}">Kata kunci</label><input id="k-${id}" data-kata="${id}" value="${esc(kata(id))}">`)).join(''))+
  card('Mata kuliah',`<p class="mut">Sudah diisi semester 2 sesuai Kendali Kuliah. Satu baris satu mata kuliah.</p><textarea id="s-mk" data-matkul aria-label="Daftar mata kuliah">${esc(settings.matkul.join('\n'))}</textarea>`)+
  card('Jadwal skincare',`<p class="mut">Isi catatan khusus per hari, misalnya eksfoliasi. Kosongkan kalau tidak ada.</p>`+[1,2,3,4,5,6,0].map(i=>`<label for="s-${i}">${HARI[i]}</label><input id="s-${i}" data-skin="${i}" value="${esc(settings.skin[i])}">`).join(''))+
- syncCard()+(downloads?card('Cadangan data','<button data-export>Unduh semua catatan (CSV)</button>'):'')}
+ syncCard()+temaCard()+(downloads?card('Cadangan data','<button data-export>Unduh semua catatan (CSV)</button>'):'')}
 
 const inClaude=!!window.claude;
+let tema='auto';try{tema=localStorage.getItem('jejak-tema')||'auto'}catch(e){}
+function applyTema(){if(inClaude)return;if(tema==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',tema)}applyTema();
+function temaCard(){if(inClaude)return'';return card('Tampilan',`<p class="mut">Otomatis mengikuti mode gelap atau terang di perangkat ini. Pilihan ini hanya berlaku di perangkat ini.</p><div class="row">${[['auto','Ikuti perangkat'],['light','Terang'],['dark','Gelap']].map(([v,l])=>`<button data-tema="${v}" aria-pressed="${tema===v}">${l}</button>`).join('')}</div>`)}
 let syncCfg={url:'',key:'',last:0,at:0,err:''},syncing=false,syncTimer;
 try{Object.assign(syncCfg,JSON.parse(localStorage.getItem('jejak-sync')||'{}'))}catch(e){}
 const saveCfg=()=>{try{localStorage.setItem('jejak-sync',JSON.stringify(syncCfg))}catch(e){}};
@@ -752,6 +755,7 @@ document.addEventListener('click',e=>{
  else if(a.padd)planAddFrom(a.padd)
  else if(a.gorencana){linkPlan=a.gorencana;const x=ideas[linkPlan];if(x&&!draft['new-task'])draft['new-task']=x.t;if(view!=='hari')cur=today();view='hari';sesi='siang';setTimeout(()=>document.getElementById('kantor')?.scrollIntoView({block:'center'}),120)}
  else if('unlink'in a){linkPlan='';delete draft['new-task']}
+ else if(a.tema){tema=a.tema;try{localStorage.setItem('jejak-tema',tema)}catch(e){}applyTema()}
  else if(a.ipin)ideaUpdate(a.ipin,{pin:!ideas[a.ipin].pin});
  else if(a.iedit)open=open==='i-'+a.iedit?'':'i-'+a.iedit;
  else if(a.idel)ideaDelete(a.idel);

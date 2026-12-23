@@ -137,6 +137,10 @@ body.sheet-open .fab{display:none}
 .bulb{width:72px;height:72px;display:block;margin:6px auto;animation:glow 3s ease-in-out infinite}
 .pill.run{background:var(--acc);color:var(--on-acc)}
 .prog{margin:8px 0}.logl{list-style:none;margin:6px 0;padding:0 0 0 10px;border-left:3px solid var(--line)}.logl li{margin:8px 0;font-size:14px}.logl .x{float:right}
+.plan-hint{background:var(--soft);border-radius:18px;padding:8px 12px;margin:0 0 10px}
+input[type=date]{width:100%;max-width:100%}
+.tline{list-style:none;margin:6px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:14px}
+button.pbub{margin:3px 4px 3px 0;text-align:left}
 /* belanja: foto & link */
 .wpic{float:right;width:64px;height:64px;object-fit:cover;border-radius:16px;margin:0 0 6px 10px}.wpic.big{float:none;width:100%;max-width:260px;height:auto;display:block;margin:8px 0}
 a.lnk{display:inline-block;color:var(--acc);font-weight:600;text-decoration:none;background:var(--soft);padding:4px 10px;border-radius:14px;font-size:13px}
@@ -340,7 +344,7 @@ function airCard(){const w=water(),g=AIRGOAL(),pc=Math.min(100,Math.round(w.tota
  const st=ok?'<span class="pill good">✓ Target harian tercapai</span>':w.total>=g*.75?`<span class="pill warn">Hampir, kurang ${L(kurang)}</span>`:`<span class="pill bad">Masih kurang ${L(kurang)}</span>`;
  return card('Air putih',`<div class="row between"><b class="num" style="font-size:26px;font-family:var(--fd)">${L(w.total)} <span class="mut" style="font-family:var(--fb)">dari ${L(g)}</span></b>${st}</div><div class="bar ${ok?'ok':''}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}" style="margin:8px 0"><i style="width:${pc}%"></i></div><p class="mut">Kantor ${L(w.kantor)} · Rumah ${L(w.rumah)}</p><h3>Botol kantor</h3><div class="row"><button data-air="k:0.25">+ 0,25 L</button><button data-air="k:0.5">+ 0,5 L</button><button data-air="k:1">+ 1 L</button></div><h3>Di rumah / luar</h3><div class="row"><button data-air="g:1">+ 1 gelas (±${L(settings.gelas)})</button><button data-air="r:0.6">+ botol 600 ml</button><button data-undoair>Batalkan yang terakhir</button></div><p class="mut">Patokan: 8 gelas (±2 L) air putih per hari, minimal 1,5 L, dari <a href="https://kms.kemkes.go.id/contents/1747620323136-TipsMinumAirPutih8GelasSehari.pdf" target="_blank" rel="noopener">tips Kemenkes</a>. Target bisa diubah di Atur. Ukur gelas rumahmu sekali pakai botol kantor, lalu isi di Atur.</p>`)}
 function tasks(){const l=D().tasks||[];
- return l.map((t,i)=>`<div class="item"><span class="bub"><span>${esc(t.t)}</span><button data-detail="${i}" aria-label="Detail">✎</button><button data-deltask="${i}" aria-label="Hapus">×</button></span>${open==='t'+i?`<textarea id="det" data-det="${i}" aria-label="Detail pekerjaan" placeholder="Kendala atau catatan (opsional)">${esc(t.d)}</textarea><button data-detail="${i}">Selesai</button>`:t.d?`<div class="det">↳ ${esc(t.d)}</div>`:''}</div>`).join('')+addRow('new-task','Misal: Laporan apel 14 Desember','addtask')+'<p class="mut">Ketuk ✎ di gelembung kalau mau tambah detail atau kendala.</p>'}
+ return '<span id="kantor"></span>'+planHint()+l.map((t,i)=>`<div class="item"><span class="bub"><span>${esc(t.t)}${t.pid&&ideas[t.pid]?' 🔗':''}</span><button data-detail="${i}" aria-label="Detail">✎</button><button data-deltask="${i}" aria-label="Hapus">×</button></span>${open==='t'+i?`<textarea id="det" data-det="${i}" aria-label="Detail pekerjaan" placeholder="Kendala atau catatan (opsional)">${esc(t.d)}</textarea><button data-detail="${i}">Selesai</button>`:t.d?`<div class="det">↳ ${esc(t.d)}</div>`:''}${taskPlan(t)}</div>`).join('')+addRow('new-task','Misal: Laporan apel 14 Desember','addtask')+'<p class="mut">Ketuk ✎ di gelembung kalau mau tambah detail atau kendala.</p>'}
 const skin=(f,label)=>{const t=settings.skin[parse(cur).getDay()];return(t?`<p class="mut">Jadwal ${HARI[parse(cur).getDay()]}: <b>${esc(t)}</b></p>`:'')+`<div class="row"><button data-skincare="${f}" aria-pressed="${on(D()[f])}">${on(D()[f])?'✓ ':''}${label}</button></div>`};
 const sel=(id,label,list)=>`<select id="${id}" data-draft aria-label="${label}">${list.map(o=>`<option ${draft[id]===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
 const modTxt=x=>x.mods?'Modul '+x.mods.join(', '):x.mod||'';
@@ -374,7 +378,7 @@ function hari(){
   h+=card('Ibadah di luar ritual',chips('amal',AMAL,true));
   h+=card('Skincare malam',skin('pm','Sudah skincare-an'));
   h+=card('Uang hari ini',money());
-  h+=card('Tutup hari',`<h3>Mood keseluruhan</h3><div class="row">${MOOD.map(([e,l],i)=>`<button data-mood="${i+1}" aria-pressed="${D().mood===i+1}" aria-label="${l}" title="${l}">${e}</button>`).join('')}</div><label for="f-cerita">Cerita hari ini</label>${area('cerita','Satu kalimat juga cukup')}<label for="f-besok">Rencana besok</label>${area('besok','Maksimal 3 hal')}`);
+  h+=card('Tutup hari',`<h3>Mood keseluruhan</h3><div class="row">${MOOD.map(([e,l],i)=>`<button data-mood="${i+1}" aria-pressed="${D().mood===i+1}" aria-label="${l}" title="${l}">${e}</button>`).join('')}</div><label for="f-cerita">Cerita hari ini</label>${area('cerita','Satu kalimat juga cukup')}${planBesok()}`);
   h+=card('Taruh HP',`<p class="mut">Target: sebelum ${esc(settings.target)}. Ketuk, lalu HP ditaruh jauh dari kasur.</p>`+stampRow('tidur','HP ditaruh jam','🌙 Aku mau tidur, taruh HP')+(D().tidur?`<h3>Kalau masih sempat pegang HP</h3>`+stampRow('tidurAsli','Akhirnya tidur jam','😴 Akhirnya tidur, berhenti main HP')+'<div class="row" style="margin-top:8px">'+tog('ketiduran','Ketiduran (jamnya perkiraan)')+'</div>':''));
  }
  return h}
@@ -592,14 +596,52 @@ function todos(){const d=D(),o=[];if(cur!==today())return o;
 function beranda(){
  const all=ideaList(),inbox=all.filter(x=>!x.done&&!x.plan&&!x.jalan),run=all.filter(x=>x.jalan&&!x.done),done=all.filter(x=>x.done).length,pin=all.filter(x=>x.pin&&!x.done).length,rs=resurf(),td=todos(),sc=score(cur);
  const bulb='<svg class="sbulb" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="26" r="16" fill="#f2b33d"/><rect x="24" y="42" width="16" height="9" rx="3" fill="var(--mut)"/><rect x="26" y="52" width="12" height="5" rx="2.5" fill="var(--mut)"/><path d="M26 28q6 8 12 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>';
- let h=`<section class="card brain">${bulb}<h2>Otak kedua</h2><p class="mut">${BPROMPT[(new Date().getDate()+new Date().getHours())%BPROMPT.length]} Tulis dulu, rapikan nanti.</p><textarea id="new-idea-t" data-draft placeholder="Ide, rencana, hal random…">${esc(draft['new-idea-t'])}</textarea><div class="row" style="margin:8px 0">${tagBtns('data-itag',itag)}</div><button class="big" data-addidea="t">💡 Simpan ke otak kedua</button><div class="sg" style="margin-top:12px"><span class="pill">Inbox ${inbox.length}</span><span class="pill">⭐ ${pin}</span><span class="pill">✓ ${done}</span><button data-view="ide">Lihat semua</button></div></section>`;
+ let h=planBeranda()+`<section class="card brain">${bulb}<h2>Otak kedua</h2><p class="mut">${BPROMPT[(new Date().getDate()+new Date().getHours())%BPROMPT.length]} Tulis dulu, rapikan nanti.</p><textarea id="new-idea-t" data-draft placeholder="Ide, rencana, hal random…">${esc(draft['new-idea-t'])}</textarea><div class="row" style="margin:8px 0">${tagBtns('data-itag',itag)}</div><button class="big" data-addidea="t">💡 Simpan ke otak kedua</button><div class="sg" style="margin-top:12px"><span class="pill">Inbox ${inbox.length}</span><span class="pill">⭐ ${pin}</span><span class="pill">✓ ${done}</span><button data-view="ide">Lihat semua</button></div></section>`;
  if(run.length)h+=card('Sedang berjalan ('+run.length+')',run.slice(0,3).map(ideaCard).join('')+(run.length>3?'<button data-view="ide">Lihat semua</button>':''));
  if(rs)h+=card('💭 Ingat ide ini?',`<p class="mut">${esc(rs.tag)} · ${new Date(rs.ts).toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</p><p class="pre" style="margin:6px 0 10px">${esc(rs.t)}</p><div class="row"><button data-iplan="${rs.id}">→ Rencana besok</button><button data-idone="${rs.id}">✓ Sudah</button><button data-iskip>Lewati</button></div>`);
  h+=card('Inbox ide'+(inbox.length?' ('+inbox.length+')':''),inbox.length?inbox.slice(0,3).map(ideaCard).join('')+(inbox.length>3?`<button data-view="ide">Lihat ${inbox.length-3} lainnya</button>`:''):'<p class="mut">Inbox kosong. Yang terlintas hari ini, tulis di atas, nanti muncul di sini untuk diolah.</p>');
  h+=card('Hari ini sekilas',`<div class="row between"><b class="num" style="font-size:22px;font-family:var(--fd)">Skor ${sc}%</b><span class="mut">${esc(short(cur))}</span></div><div class="bar" style="margin:8px 0"><i style="width:${sc}%"></i></div>`+(cur===today()?(td.length?'<div class="sg">'+td.map(([sx,l])=>`<button data-gosesi="${sx}">${l}</button>`).join('')+'</div>':'<p class="mut">Catatan penting hari ini sudah terisi ✓</p>'):'')+'<div class="row" style="margin-top:10px"><button data-view="hari">Buka catatan harian</button></div>');
  return h}
 
-const ideaList=()=>Object.entries(ideas).filter(([,v])=>!v.w).map(([id,v])=>({id,...v})).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.ts-a.ts);
+/* ===== Rencana: dibuat di Malam, dikerjakan lewat kartu Di kantor, dilacak di tab Rencana ===== */
+let linkPlan='';
+const planAll=()=>Object.entries(ideas).filter(([,v])=>v.pl).map(([id,v])=>({id,...v}));
+const byDue=(a,b)=>(a.due||'9999').localeCompare(b.due||'9999')||a.ts-b.ts;
+const fdate=k=>parse(k).toLocaleDateString('id-ID',{day:'numeric',month:'short'});
+const dayDiff=(a,b)=>Math.round((parse(a)-parse(b))/864e5);
+function planAdd(t,due,from,day){const id='ide-r'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);ideas[id]={pl:1,t,ts:Date.now(),k:day||today(),due:due||'',done:false,from:from||''};persistIdea(id);return id}
+function planAddFrom(){const t=(draft['np-m']||'').trim();if(!t){status('Tulis rencananya dulu.');return}
+ planAdd(t,draft['np-due']||'',null,cur);delete draft['np-m'];delete draft['np-due'];status('Rencana tercatat. Besok muncul di Beranda ✓')}
+function planDone(id,on,day){const x=ideas[id];if(!x)return;
+ if(on){ideaUpdate(id,{done:true,doneAt:Date.now(),doneDay:day||today()});status('Rencana selesai ✓')}
+ else{ideaUpdate(id,{done:false,doneAt:0,doneDay:''});status('Kembali jadi rencana aktif')}}
+function planBubbles(id){return Object.entries(days).flatMap(([day,v])=>(v.tasks||[]).filter(t=>t.pid===id).map(t=>({day,t:t.t,d:t.d}))).sort((a,b)=>a.day.localeCompare(b.day))}
+function planPill(x){if(x.done)return`<span class="pill good">Selesai ${fdate(x.doneDay||key(new Date(x.doneAt)))}</span>`;if(!x.due)return'<span class="pill">Tanpa deadline</span>';const dd=dayDiff(x.due,today());
+ return dd<0?`<span class="pill warn">Terlewat ${-dd} hari</span>`:dd===0?'<span class="pill run">Deadline hari ini</span>':dd===1?'<span class="pill">Deadline besok</span>':`<span class="pill">Deadline ${fdate(x.due)}</span>`}
+function planRow(x){const op=open==='p-'+x.id,bs=planBubbles(x.id),mulai=bs[0]&&bs[0].day,dn=x.done?x.doneDay||key(new Date(x.doneAt)):'';
+ const sel=x.done?(x.due?(dn>x.due?' (telat '+dayDiff(dn,x.due)+' hari)':' (tepat waktu)'):''):'';
+ return`<div class="idea ${x.done?'done':''}"><div class="row between"><b>${esc(x.t)}</b>${planPill(x)}</div>
+ <ul class="tline"><li>Dibuat: ${fdate(x.k||key(new Date(x.ts)))}</li><li>Deadline: ${x.due?fdate(x.due):'-'}</li><li>Mulai: ${mulai?fdate(mulai):'<span class="mut">belum dikerjakan di Di kantor</span>'}</li><li>Selesai: ${x.done?fdate(dn)+sel:'-'}</li></ul>`+
+ (bs.length?`<div class="mut" style="font-size:13px">Dikerjakan di Di kantor:</div>`+bs.map(b=>`<div class="det">💼 ${fdate(b.day)} · ${esc(b.t)}${b.d?`<br>↳ Kendala/catatan: ${esc(b.d)}`:''}</div>`).join(''):'')+
+ (op?`<label for="pdue-${x.id}">Ubah deadline</label><input id="pdue-${x.id}" type="date" data-pdue="${x.id}" value="${esc(x.due)}">`:'')+
+ `<div class="row" style="margin-top:6px">${x.done?`<button data-pundo="${x.id}">↩ Batal selesai</button>`:`<button class="big" data-pdone="${x.id}:${today()}">✓ Selesai</button><button data-gorencana="${x.id}">💼 Kerjakan di kantor</button>`}<button data-pedit="${x.id}">${op?'Tutup':'✎ Deadline'}</button><button data-pdel="${x.id}" aria-label="Hapus">×</button></div></div>`}
+function planHint(){const act=planAll().filter(x=>!x.done).sort(byDue),lp=linkPlan&&ideas[linkPlan];
+ if(lp&&!lp.done)return`<div class="plan-hint">🔗 Mengerjakan rencana: <b>${esc(lp.t)}</b> ${planPill(lp)}<p class="mut" style="margin:4px 0">Tulis pekerjaan spesifiknya di kolom bawah lalu tekan Tambah. Itu mencatat kapan kamu mulai mengerjakannya.</p><button data-unlink>Batal</button></div>`;
+ return act.length?`<div class="plan-hint"><b class="mut" style="font-size:13px">Rencana yang menunggu. Ketuk untuk mengerjakan:</b><div class="row" style="margin-top:6px">${act.map(x=>`<button data-gorencana="${x.id}">${esc(x.t)} ${planPill(x)}</button>`).join('')}</div></div>`:''}
+function taskPlan(t){const x=t.pid&&ideas[t.pid];if(!x)return'';
+ return`<div class="row" style="margin:4px 0"><span class="mut">🔗 Rencana: ${esc(x.t)}</span>${x.done?`<span class="pill good">Selesai ${fdate(x.doneDay||key(new Date(x.doneAt)))}</span>`:`<button data-pdone="${t.pid}:${cur}">✓ Rencana selesai</button>`}</div>`}
+function planBesok(){const mine=planAll().filter(x=>(x.k||key(new Date(x.ts)))===cur&&!x.done);
+ return`<h3>Rencana besok</h3>`+mine.map(x=>`<div class="item"><span class="bub"><span>${esc(x.t)}${x.due?' · '+fdate(x.due):''}</span><button data-pdel="${x.id}" aria-label="Hapus">×</button></span></div>`).join('')+
+ `<div class="add">${dr('np-m','Misal: EWS KGB periode Februari 2027 (4 orang)','data-enter="padd:m"')}<button data-padd="m">Tambah</button></div><label for="np-due">Deadline (opsional)</label><input id="np-due" type="date" data-draft value="${esc(draft['np-due'])}"><p class="mut">Rencana muncul sebagai gelembung di Beranda. Ketuk gelembungnya untuk mengerjakan di kartu Di kantor. Mulai, selesai, dan kendalanya tercatat di tab Rencana.</p><label for="f-besok">Catatan bebas (opsional)</label>${area('besok','Catatan lain untuk besok')}`}
+function planBeranda(){const act=planAll().filter(x=>!x.done).sort(byDue),dt=planAll().filter(x=>x.done&&x.doneDay===today());
+ if(!act.length&&!dt.length)return'';
+ return card('Rencanamu ('+act.length+' aktif)',(act.length?`<div class="row">${act.map(x=>`<button class="pbub" data-gorencana="${x.id}">${esc(x.t)} ${planPill(x)}</button>`).join('')}</div><p class="mut">Ketuk gelembung untuk mengerjakannya di kartu Di kantor.</p>`:'<p class="mut">Semua rencana aktif sudah selesai ✓</p>')+(dt.length?`<p class="mut">Selesai hari ini: ${dt.map(x=>'✓ '+esc(x.t)).join(', ')}</p>`:'')+'<button data-view="rencana">Lacak semua rencana</button>')}
+function rencana(){const all=planAll(),act=all.filter(x=>!x.done).sort(byDue),dn=all.filter(x=>x.done).sort((a,b)=>b.doneAt-a.doneAt),tepat=dn.filter(x=>!x.due||(x.doneDay||'')<=x.due).length;
+ let h=card('Pelacak rencana',`<div class="row between"><b class="num" style="font-size:22px;font-family:var(--fd)">${act.length} aktif</b><b class="num">${dn.length} selesai</b></div><p class="mut">${dn.length?'Selesai tepat waktu: '+tepat+' dari '+dn.length+'. ':''}Rencana dibuat di tab Isi › Malam › Tutup hari. Tanggal mulai dan kendala diambil dari kartu Di kantor (Siang-sore).</p>`);
+ h+=card('Aktif ('+act.length+')',act.length?act.map(planRow).join(''):'<p class="mut">Tidak ada rencana aktif.</p>');
+ if(dn.length)h+=card('Selesai ('+dn.length+')',dn.map(planRow).join(''));
+ return h}
+const ideaList=()=>Object.entries(ideas).filter(([,v])=>!v.w&&!v.pl).map(([id,v])=>({id,...v})).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.ts-a.ts);
 const tagBtns=(att,cur2)=>ITAGS.map(o=>`<button ${att}="${o}" aria-pressed="${cur2===o}">${o}</button>`).join('');
 function sheetHtml(){return`<button class="ov" data-closesheet aria-label="Tutup"></button><section class="sheetp" role="dialog" aria-modal="true" aria-label="Catat ide cepat"><div class="row between"><h2 style="margin:0">Catat ide</h2><button class="x" data-closesheet aria-label="Tutup">×</button></div><label for="new-idea">Apa yang terlintas?</label><textarea id="new-idea" data-draft placeholder="Tulis saja dulu, rapikan nanti">${esc(draft['new-idea'])}</textarea><div class="row" style="margin:8px 0">${tagBtns('data-itag',itag)}</div><button class="big" data-addidea="s">💡 Simpan ide</button></section>`}
 function openSheet(){sheet=true;$('#sheetwrap').innerHTML=sheetHtml();document.body.classList.add('sheet-open');setTimeout(()=>$('#new-idea')?.focus(),60)}
@@ -638,8 +680,8 @@ async function excopy(){const text=exportText();
 
 function render(){
  header();document.body.classList.toggle('no-fab',view==='beranda'||view==='ide'||view==='wish');
- $('#tabs').innerHTML=[['beranda','Beranda'],['hari','Isi'],['kron','Kronologi'],['rekap','Rekap'],['badan','Badan'],['ide','Ide'],['wish','Belanja'],['atur','Atur']].map(([v,l])=>`<button data-view="${v}" aria-pressed="${view===v}">${l}</button>`).join('');
- $('#main').innerHTML=({beranda,wish:belanja,hari,kron:kronologi,rekap,badan,ide:ideTab,atur})[view]()}
+ $('#tabs').innerHTML=[['beranda','Beranda'],['rencana','Rencana'],['hari','Isi'],['kron','Kronologi'],['rekap','Rekap'],['badan','Badan'],['ide','Ide'],['wish','Belanja'],['atur','Atur']].map(([v,l])=>`<button data-view="${v}" aria-pressed="${view===v}">${l}</button>`).join('');
+ $('#main').innerHTML=({beranda,rencana,wish:belanja,hari,kron:kronologi,rekap,badan,ide:ideTab,atur})[view]()}
 
 async function coach(){
  const s=stats(range);aiBusy=true;aiText='';render();
@@ -666,8 +708,8 @@ function wishList(a){const[k,id]=a.split(':'),v=(draft['wl-'+k+'-'+id]||'').trim
  ideaUpdate(id,{[k]:[...(ideas[id][k]||[]),v]});delete draft['wl-'+k+'-'+id]}
 const actions={
  addfood:slot=>{const n=take('new-'+slot);if(!n)return;const kin=+take('kc-'+slot).replace(/\D/g,''),m=findFood(n);set('f_'+slot,[...food(slot),{n,j:detect(n),w:stamp(),q:1,kc:kin||(m?m.kc:null),u:!kin&&m?m.u:'',est:!kin&&m?m.est:false}])},
- addtask:()=>{const t=take('new-task');if(t)push('tasks',{t,d:'',w:stamp()})},
- wadd:()=>wishAdd(),ilog:a=>ideaLog(a),wlist:a=>wishList(a),addopt:()=>{const v=take('new-bangun');if(v&&!settings.bangun.includes(v))set('bangun',[...settings.bangun,v],'settings')}};
+ addtask:()=>{const t=take('new-task');if(t){const ok=linkPlan&&ideas[linkPlan]&&!ideas[linkPlan].done;push('tasks',ok?{t,d:'',w:stamp(),pid:linkPlan}:{t,d:'',w:stamp()});if(ok){linkPlan='';status('Tercatat dan tertaut ke rencana ✓')}}},
+ wadd:()=>wishAdd(),ilog:a=>ideaLog(a),padd:a=>planAddFrom(a),wlist:a=>wishList(a),addopt:()=>{const v=take('new-bangun');if(v&&!settings.bangun.includes(v))set('bangun',[...settings.bangun,v],'settings')}};
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const a=b.dataset;
  if(a.go){const n=shift(cur,+a.go);if(n>today())return;cur=n;open='';draft={}}
@@ -703,10 +745,17 @@ document.addEventListener('click',e=>{
  else if(a.ijalan){const x=ideas[a.ijalan];ideaUpdate(a.ijalan,x.jalan?{jalan:false}:{jalan:true,mulai:x.mulai||Date.now()});status(x.jalan?'Dijeda':'Mulai dikerjakan ✓')}
  else if(a.ilog){ideaLog(a.ilog)}
  else if(a.ilogrm){const[i,n]=a.ilogrm.split(':');ideaUpdate(i,{log:(ideas[i].log||[]).filter((_,m)=>m!==+n)})}
+ else if(a.pdone){const[i,dy]=a.pdone.split(':');planDone(i,true,dy)}
+ else if(a.pundo)planDone(a.pundo,false)
+ else if(a.pdel){ideaDelete(a.pdel);open=''}
+ else if(a.pedit)open=open==='p-'+a.pedit?'':'p-'+a.pedit
+ else if(a.padd)planAddFrom(a.padd)
+ else if(a.gorencana){linkPlan=a.gorencana;const x=ideas[linkPlan];if(x&&!draft['new-task'])draft['new-task']=x.t;if(view!=='hari')cur=today();view='hari';sesi='siang';setTimeout(()=>document.getElementById('kantor')?.scrollIntoView({block:'center'}),120)}
+ else if('unlink'in a){linkPlan='';delete draft['new-task']}
  else if(a.ipin)ideaUpdate(a.ipin,{pin:!ideas[a.ipin].pin});
  else if(a.iedit)open=open==='i-'+a.iedit?'':'i-'+a.iedit;
  else if(a.idel)ideaDelete(a.idel);
- else if(a.iplan){const x=ideas[a.iplan],tk=today(),cu=D(tk).besok;set('besok',(cu?cu+'\n':'')+'• '+x.t,tk);ideaUpdate(a.iplan,{plan:true});status('Masuk rencana besok ✓')}
+ else if(a.iplan){const x=ideas[a.iplan];planAdd(x.t,'',a.iplan);ideaUpdate(a.iplan,{plan:true});status('Masuk rencana besok ✓')}
  else if(a.extog)ex[a.extog]=!ex[a.extog];
  else if('excopy'in a){excopy();return}
  else if('exdl'in a){downloads.save({filename:'jejak-harian-ringkasan.md',data:exportText()}).catch(()=>status('Unduhan dibatalkan.'));return}
@@ -757,6 +806,7 @@ document.addEventListener('input',e=>{const t=e.target,a=t.dataset;
  else if(a.f&&t.type!=='time'){set(a.f,t.type==='number'?(t.value===''?'':+t.value):t.value);if(t.value&&a.f!=='bb'&&a.f!=='menit')mark(a.f)}});
 document.addEventListener('change',e=>{const t=e.target,a=t.dataset;
  if('draft'in a)return;
+ if(a.pdue){ideaUpdate(a.pdue,{due:t.value||ideas[a.pdue].due});render();return}
  if(a.wlink){ideaUpdate(a.wlink,{link:firstUrl(t.value)});render();return}
  if(a.wfoto){const f=t.files&&t.files[0];if(!f)return;shrink(f).then(d=>{ideaUpdate(a.wfoto,{pic:d});render();status('Foto tersimpan ✓')}).catch(()=>status('Fotonya tidak bisa dibaca. Coba gambar JPG atau PNG lain.'));return}
  if(a.wprice){ideaUpdate(a.wprice,{price:+t.value.replace(/\D/g,'')||0});render();return}
